@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import * as cloudflare from '@pulumi/cloudflare'
 import * as command from '@pulumi/command'
 import * as hcloud from '@pulumi/hcloud'
@@ -11,14 +10,14 @@ import { agentEnv } from './hosts.ts'
 import { AGENT_PORT, DOMAIN } from './shared.ts'
 import { wranglerBundle } from './wrangler.ts'
 
-// credentials live in infra/.env (see .env.example)
-process.loadEnvFile(new URL('./.env', import.meta.url).pathname)
+// credentials live in infra/.env locally (see .env.example) and in repo secrets on github actions
+const dotenv = new URL('./.env', import.meta.url).pathname
+if (existsSync(dotenv)) process.loadEnvFile(dotenv)
 const env = z
     .object({
         CLOUDFLARE_API_TOKEN: z.string().min(1),
         CLOUDFLARE_ACCOUNT_ID: z.string().min(1),
         HCLOUD_TOKEN: z.string().min(1),
-        SSH_PUBLIC_KEY_FILE: z.string().default(`${homedir()}/.ssh/id_ed25519.pub`),
     })
     .parse(process.env)
 
@@ -162,11 +161,17 @@ const h1Csr = new tls.CertRequest(
 
 const h1Cert = new cloudflare.ClientCertificate('h1', { zoneId, csr: h1Csr.certRequestPem, validityDays: 3650 }, cf)
 
-const sshKey = new hcloud.SshKey(
-    'h1',
-    { name: 'podoku-h1', publicKey: readFileSync(env.SSH_PUBLIC_KEY_FILE, 'utf8').trim() },
-    hetzner,
-)
+const sshPublicKey = (name: string) => readFileSync(new URL(`./host/ssh/${name}.pub`, import.meta.url), 'utf8').trim()
+
+// nuni's laptop, and github actions for h1-deploy (private half in the DEPLOY_SSH_KEY repo secret)
+const sshKeys = [
+    new hcloud.SshKey('h1', { name: 'podoku-h1', publicKey: sshPublicKey('nuni') }, hetzner),
+    new hcloud.SshKey(
+        'github-actions',
+        { name: 'podoku-github-actions', publicKey: sshPublicKey('github-actions') },
+        hetzner,
+    ),
+]
 
 const firewall = new hcloud.Firewall(
     'h1',
@@ -201,7 +206,7 @@ const h1 = new hcloud.Server(
         serverType: 'cpx32',
         image: 'ubuntu-24.04',
         location: 'fsn1',
-        sshKeys: [sshKey.id],
+        sshKeys: sshKeys.map((key) => key.id),
         firewallIds: [firewall.id.apply(Number)],
         userData,
     },

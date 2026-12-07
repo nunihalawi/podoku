@@ -38,10 +38,14 @@ that starts the lobby on :8787, the agent on :8080 and the site on [localhost:51
 
 pulumi owns the whole thing, code included. `pulumi up` builds and deploys the site and rsyncs the agent to the server whenever their source changes.
 
+every push to `main` runs `pulumi up` on github actions (`.github/workflows/deploy.yml`). it reads the variables from `infra/.env.example` as repo secrets, plus `DEPLOY_SSH_KEY`, the private half of `infra/host/ssh/github-actions.pub`.
+
+to run it yourself:
+
 ```sh
 cd infra
 cp .env.example .env   # fill it in
 pnpm pulumi up
 ```
 
-the state lives in an r2 bucket (`backend.url` in `infra/Pulumi.yaml`), so `pnpm pulumi` loads `.env` before running pulumi. the server is a hetzner cpx32 that bootstraps itself from `infra/host/bootstrap.sh` on first boot. ssh in with `ssh root@$(pnpm -s pulumi stack output h1Ip)`.
+the state lives in an r2 bucket (`backend.url` in `infra/Pulumi.yaml`), so `pnpm pulumi` loads `.env` before running pulumi. the server is a hetzner cpx32 that bootstraps itself from `infra/host/bootstrap.sh` on first boot, and trusts the public keys in `infra/host/ssh/`. ssh in with `ssh root@$(pnpm -s pulumi stack output h1Ip)`.
