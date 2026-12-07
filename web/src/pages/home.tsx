@@ -27,7 +27,7 @@ export function Home() {
                 <h1>podoku</h1>
                 <nav className="faint">
                     made by <a href="https://nuni.lol">nuni</a> ·{' '}
-                    <a className="writeup" href="https://nuni.lol/blog">
+                    <a className="writeup" href="https://nuni.lol/blog/podoku">
                         writeup
                     </a>
                 </nav>
