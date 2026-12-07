@@ -1,6 +1,6 @@
 import type { LiveResponse, PlayRequest, PlayResponse } from '@podoku/protocol/api'
 import type { GameSummary, Mode } from '@podoku/protocol/host'
-import { type ReactNode, useEffect, useState } from 'react'
+import { type MouseEvent, type ReactNode, useEffect, useState } from 'react'
 import { DIFFICULTIES } from '../puzzles.ts'
 import { Turnstile } from '../turnstile.tsx'
 
@@ -66,7 +66,11 @@ function Start() {
                 return setNotice(
                     games.length > 0 ? (
                         <>
-                            every cluster is taken right now. <a href="#live">watch a running game</a> instead.
+                            every cluster is taken right now.{' '}
+                            <a href="#live" onClick={glideToLive}>
+                                watch a running game
+                            </a>{' '}
+                            instead.
                         </>
                     ) : (
                         'every cluster is getting ready. try again in a few seconds.'
@@ -202,6 +206,12 @@ function Live() {
             )}
         </>
     )
+}
+
+function glideToLive(e: MouseEvent) {
+    e.preventDefault()
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('live')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
 }
 
 function progress(game: GameSummary) {
