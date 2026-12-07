@@ -103,6 +103,12 @@ button:disabled {
     text-decoration: none;
 }
 
+.top a.writeup {
+    color: #0b57d0;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+}
+
 /* home: one narrow column */
 
 .home {
