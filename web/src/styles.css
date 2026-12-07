@@ -196,13 +196,13 @@ button:disabled {
 .segmented {
     display: inline-flex;
     padding: 3px;
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--wash);
 }
 
 .segmented button {
     padding: 4px 16px;
-    border-radius: 999px;
+    border-radius: 5px;
     color: var(--faint);
 }
 
@@ -212,6 +212,16 @@ button:disabled {
     box-shadow:
         0 1px 2px #0000000f,
         0 0 0 1px #0000000a;
+}
+
+.inline-link {
+    text-decoration: underline;
+    text-decoration-color: var(--fainter);
+    text-underline-offset: 3px;
+}
+
+.games-tabs {
+    margin: 40px 0 14px;
 }
 
 .mode-note {
@@ -229,7 +239,7 @@ button:disabled {
 
 .primary {
     padding: 10px 28px;
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--ink);
     color: #fff;
     font-weight: 500;
@@ -578,7 +588,7 @@ button:disabled {
     width: 36px;
     height: 36px;
     margin: 0 2px;
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--wash);
     color: var(--text);
 }
@@ -589,7 +599,7 @@ button:disabled {
     gap: 6px;
     margin-left: 6px;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: 6px;
     color: var(--faint);
 }
 
@@ -622,13 +632,13 @@ button:disabled {
     margin: 0 0 0 12px;
     padding: 2px;
     border: none;
-    border-radius: 999px;
+    border-radius: 6px;
     background: var(--wash);
 }
 
 .speeds button {
     padding: 1px 8px;
-    border-radius: 999px;
+    border-radius: 4px;
     color: var(--faint);
     font-size: 13px;
 }

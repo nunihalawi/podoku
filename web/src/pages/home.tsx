@@ -1,6 +1,6 @@
 import type { LiveResponse, PlayRequest, PlayResponse } from '@podoku/protocol/api'
 import type { GameSummary, Mode } from '@podoku/protocol/host'
-import { type MouseEvent, type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { DIFFICULTIES } from '../puzzles.ts'
 import { Turnstile } from '../turnstile.tsx'
 
@@ -15,7 +15,12 @@ const MODES: Record<Mode, string> = {
     play: 'you bind the pods yourself. an admission webhook turns down the illegal moves.',
 }
 
+type Tab = 'live' | 'recent'
+
 export function Home() {
+    // undefined until someone picks: then it follows whether anything is live
+    const [tab, setTab] = useState<Tab>()
+
     return (
         <main className="page home">
             <header className="top">
@@ -31,13 +36,14 @@ export function Home() {
                 kubernetes solves a sudoku. every game gets its own cluster: the 81 cells are nodes, each digit is a
                 pod, and the stock scheduler fills the board.
             </p>
-            <Start />
-            <Live />
+            <Start onWatch={() => setTab('live')} />
+            <Games tab={tab} onTab={setTab} />
         </main>
     )
 }
 
-function Start() {
+function Start(props: { onWatch: () => void }) {
+    const { onWatch } = props
     const [choice, setChoice] = useState<string>(DIFFICULTIES[0].id)
     const [drawn, setDrawn] = useState(() => Object.fromEntries(DIFFICULTIES.map((d) => [d.id, d.next()])))
     const [custom, setCustom] = useState('')
@@ -67,9 +73,16 @@ function Start() {
                     games.length > 0 ? (
                         <>
                             every cluster is taken right now.{' '}
-                            <a href="#live" onClick={glideToLive}>
+                            <button
+                                type="button"
+                                className="inline-link"
+                                onClick={() => {
+                                    onWatch()
+                                    glideToGames()
+                                }}
+                            >
                                 watch a running game
-                            </a>{' '}
+                            </button>{' '}
                             instead.
                         </>
                     ) : (
@@ -157,7 +170,8 @@ function Start() {
     )
 }
 
-function Live() {
+function Games(props: { tab: Tab | undefined; onTab: (tab: Tab) => void }) {
+    const { tab, onTab } = props
     const [live, setLive] = useState<LiveResponse>()
 
     useEffect(() => {
@@ -171,13 +185,22 @@ function Live() {
         return () => clearInterval(timer)
     }, [])
 
+    if (!live) return null
+    const shown = tab ?? (live.games.length > 0 ? 'live' : 'recent')
+
     return (
-        <>
-            <section id="live">
-                <h2>live right now:</h2>
-                {live?.games.length === 0 && <p className="faint">nobody. start one above.</p>}
+        <section id="games">
+            <div className="segmented games-tabs">
+                {(['live', 'recent'] as const).map((t) => (
+                    <button key={t} type="button" aria-pressed={shown === t} onClick={() => onTab(t)}>
+                        {t}
+                    </button>
+                ))}
+            </div>
+            {shown === 'live' ? (
                 <ul className="leaders scroll">
-                    {live?.games.map((g) => (
+                    {live.games.length === 0 && <li className="faint">nobody right now. start one above.</li>}
+                    {live.games.map((g) => (
                         <li key={g.gameId}>
                             <span>{g.gameId}</span>
                             <i />
@@ -187,31 +210,27 @@ function Live() {
                         </li>
                     ))}
                 </ul>
-            </section>
-            {!!live?.recent.length && (
-                <section>
-                    <h2>recent games:</h2>
-                    <ul className="leaders scroll">
-                        {live.recent.map((g) => (
-                            <li key={g.gameId}>
-                                <span>{g.gameId}</span>
-                                <i />
-                                <span className="faint">
-                                    {progress(g)}, ended {ago(g.endedAt)}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+            ) : (
+                <ul className="leaders scroll">
+                    {live.recent.length === 0 && <li className="faint">no games yet.</li>}
+                    {live.recent.map((g) => (
+                        <li key={g.gameId}>
+                            <span>{g.gameId}</span>
+                            <i />
+                            <span className="faint">
+                                {progress(g)}, ended {ago(g.endedAt)}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
             )}
-        </>
+        </section>
     )
 }
 
-function glideToLive(e: MouseEvent) {
-    e.preventDefault()
+function glideToGames() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById('live')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    document.getElementById('games')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
 }
 
 function progress(game: GameSummary) {
