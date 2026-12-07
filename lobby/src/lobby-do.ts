@@ -1,9 +1,10 @@
 import { DurableObject } from 'cloudflare:workers'
-import type { LiveResponse, PlayResponse } from '@podoku/protocol/api'
+import type { LiveResponse, PlayResponse, RecentGame } from '@podoku/protocol/api'
 import { type GameSummary, HostMessage, type LeaseReply, type LobbyMessage, type Mode } from '@podoku/protocol/host'
 
 const HOST_TIMEOUT_MS = 15_000
 const LEASE_TIMEOUT_MS = 2_000
+const RECENT_GAMES = 20
 
 // stored as the socket's attachment: survives hibernation, disappears with the connection (2KB cap)
 type Host = {
@@ -28,7 +29,7 @@ export class Lobby extends DurableObject<Env> {
         hello: ({ ws, msg: { url, version } }) => this.update({ ws, patch: { url, version } }),
         heartbeat: ({ ws, msg: { warm, leased, capacity, draining } }) =>
             this.update({ ws, patch: { warm, leased, capacity, draining } }),
-        games: ({ ws, msg: { games } }) => this.ctx.storage.kv.put(`games:${hostOf(ws).id}`, games),
+        games: ({ ws, msg: { games } }) => this.report({ hostId: hostOf(ws).id, games }),
         leased: ({ msg }) => this.pending.get(msg.requestId)?.(msg),
         lease_refused: ({ msg }) => this.pending.get(msg.requestId)?.(msg),
     }
@@ -68,7 +69,10 @@ export class Lobby extends DurableObject<Env> {
         const replaced = this.ctx
             .getWebSockets(id)
             .some((other) => other !== ws && other.readyState === WebSocket.READY_STATE_OPEN)
-        if (!replaced) this.ctx.storage.kv.delete(`games:${id}`)
+        if (!replaced) {
+            this.report({ hostId: id, games: [] })
+            this.ctx.storage.kv.delete(`games:${id}`)
+        }
     }
 
     async play({ puzzle, mode }: { puzzle: string; mode: Mode }): Promise<PlayResponse> {
@@ -95,7 +99,24 @@ export class Lobby extends DurableObject<Env> {
                     url: `${host.url}/g/${game.gameId}`,
                 })),
             ),
+            recent: this.ctx.storage.kv.get<RecentGame[]>('recent') ?? [],
         }
+    }
+
+    // a game missing from its host's report has ended; keep its last summary
+    private report({ hostId, games }: { hostId: string; games: GameSummary[] }) {
+        const key = `games:${hostId}`
+        const running = new Set(games.map((game) => game.gameId))
+        const ended = (this.ctx.storage.kv.get<GameSummary[]>(key) ?? []).filter((game) => !running.has(game.gameId))
+        if (ended.length > 0) {
+            const endedAt = Date.now()
+            const recent = this.ctx.storage.kv.get<RecentGame[]>('recent') ?? []
+            this.ctx.storage.kv.put(
+                'recent',
+                [...ended.map((game) => ({ ...game, endedAt })), ...recent].slice(0, RECENT_GAMES),
+            )
+        }
+        this.ctx.storage.kv.put(key, games)
     }
 
     private dispatch<K extends keyof MessageOf>({ ws, type, msg }: { ws: WebSocket; type: K; msg: MessageOf[K] }) {

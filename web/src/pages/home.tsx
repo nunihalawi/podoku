@@ -1,5 +1,5 @@
-import type { LiveGame, LiveResponse, PlayRequest, PlayResponse } from '@podoku/protocol/api'
-import type { Mode } from '@podoku/protocol/host'
+import type { LiveResponse, PlayRequest, PlayResponse } from '@podoku/protocol/api'
+import type { GameSummary, Mode } from '@podoku/protocol/host'
 import { useEffect, useState } from 'react'
 import { DIFFICULTIES } from '../puzzles.ts'
 import { Turnstile } from '../turnstile.tsx'
@@ -141,36 +141,58 @@ function Start() {
 }
 
 function Live() {
-    const [games, setGames] = useState<LiveGame[]>()
+    const [live, setLive] = useState<LiveResponse>()
 
     useEffect(() => {
         const load = () =>
             fetch('/api/live')
                 .then((res) => res.json() as Promise<LiveResponse>)
-                .then((live) => setGames(live.games))
-                .catch(() => setGames([]))
+                .then(setLive)
+                .catch(() => setLive({ games: [], recent: [] }))
         void load()
         const timer = setInterval(load, 3_000)
         return () => clearInterval(timer)
     }, [])
 
     return (
-        <section>
-            <h2>live right now:</h2>
-            {games?.length === 0 && <p className="faint">nobody. start one above.</p>}
-            <ul className="leaders">
-                {games?.map((g) => (
-                    <li key={g.gameId}>
-                        <span>{g.gameId}</span>
-                        <i />
-                        <a href={gameHref(g.url)}>
-                            {g.solved ? 'solved' : `${g.filled}/81`}, {g.evictions} evictions, {ago(g.startedAt)}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </section>
+        <>
+            <section>
+                <h2>live right now:</h2>
+                {live?.games.length === 0 && <p className="faint">nobody. start one above.</p>}
+                <ul className="leaders">
+                    {live?.games.map((g) => (
+                        <li key={g.gameId}>
+                            <span>{g.gameId}</span>
+                            <i />
+                            <a href={gameHref(g.url)}>
+                                {progress(g)}, started {ago(g.startedAt)}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            {!!live?.recent.length && (
+                <section>
+                    <h2>recent games:</h2>
+                    <ul className="leaders">
+                        {live.recent.map((g) => (
+                            <li key={g.gameId}>
+                                <span>{g.gameId}</span>
+                                <i />
+                                <span className="faint">
+                                    {progress(g)}, ended {ago(g.endedAt)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+        </>
     )
+}
+
+function progress(game: GameSummary) {
+    return `${game.solved ? 'solved' : `${game.filled}/81`}, ${game.evictions} evictions`
 }
 
 function MiniGrid(props: { puzzle: string }) {
@@ -186,5 +208,7 @@ function MiniGrid(props: { puzzle: string }) {
 
 function ago(at: number) {
     const s = Math.round((Date.now() - at) / 1000)
-    return s < 60 ? `${s}s ago` : `${Math.floor(s / 60)}m ago`
+    if (s < 60) return `${s}s ago`
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`
+    return s < 86400 ? `${Math.floor(s / 3600)}h ago` : `${Math.floor(s / 86400)}d ago`
 }

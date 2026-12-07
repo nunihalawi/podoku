@@ -25,6 +25,9 @@ export type PlayResponse = z.infer<typeof PlayResponse>
 export const LiveGame = GameSummary.extend({ url: z.url() })
 export type LiveGame = z.infer<typeof LiveGame>
 
-export const LiveResponse = z.object({ games: z.array(LiveGame) })
+export const RecentGame = GameSummary.extend({ endedAt: z.number() })
+export type RecentGame = z.infer<typeof RecentGame>
+
+export const LiveResponse = z.object({ games: z.array(LiveGame), recent: z.array(RecentGame) })
 
 export type LiveResponse = z.infer<typeof LiveResponse>
