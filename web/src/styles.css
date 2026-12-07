@@ -263,6 +263,12 @@ button:disabled {
     border-top: 1px solid var(--line);
 }
 
+.leaders.scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
 /* game */
 
 .game {

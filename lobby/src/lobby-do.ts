@@ -4,6 +4,7 @@ import { type GameSummary, HostMessage, type LeaseReply, type LobbyMessage, type
 
 const HOST_TIMEOUT_MS = 15_000
 const LEASE_TIMEOUT_MS = 2_000
+const LIVE_GAMES = 20
 const RECENT_GAMES = 20
 
 // stored as the socket's attachment: survives hibernation, disappears with the connection (2KB cap)
@@ -93,21 +94,28 @@ export class Lobby extends DurableObject<Env> {
 
     live(): LiveResponse {
         return {
-            games: this.aliveHosts().flatMap(({ host }) =>
-                (this.ctx.storage.kv.get<GameSummary[]>(`games:${host.id}`) ?? []).map((game) => ({
-                    ...game,
-                    url: `${host.url}/g/${game.gameId}`,
-                })),
-            ),
+            games: this.aliveHosts()
+                .flatMap(({ host }) =>
+                    (this.ctx.storage.kv.get<GameSummary[]>(`games:${host.id}`) ?? [])
+                        .filter((game) => !game.solved)
+                        .map((game) => ({ ...game, url: `${host.url}/g/${game.gameId}` })),
+                )
+                .sort((a, b) => b.startedAt - a.startedAt)
+                .slice(0, LIVE_GAMES),
             recent: this.ctx.storage.kv.get<RecentGame[]>('recent') ?? [],
         }
     }
 
-    // a game missing from its host's report has ended; keep its last summary
+    // a game is over once it's solved (its cluster lingers 60s for viewers) or missing from its host's report
     private report({ hostId, games }: { hostId: string; games: GameSummary[] }) {
         const key = `games:${hostId}`
+        const before = this.ctx.storage.kv.get<GameSummary[]>(key) ?? []
+        const solvedBefore = new Set(before.filter((game) => game.solved).map((game) => game.gameId))
         const running = new Set(games.map((game) => game.gameId))
-        const ended = (this.ctx.storage.kv.get<GameSummary[]>(key) ?? []).filter((game) => !running.has(game.gameId))
+        const ended = [
+            ...games.filter((game) => game.solved && !solvedBefore.has(game.gameId)),
+            ...before.filter((game) => !game.solved && !running.has(game.gameId)),
+        ]
         if (ended.length > 0) {
             const endedAt = Date.now()
             const recent = this.ctx.storage.kv.get<RecentGame[]>('recent') ?? []

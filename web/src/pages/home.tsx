@@ -1,6 +1,6 @@
 import type { LiveResponse, PlayRequest, PlayResponse } from '@podoku/protocol/api'
 import type { GameSummary, Mode } from '@podoku/protocol/host'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { DIFFICULTIES } from '../puzzles.ts'
 import { Turnstile } from '../turnstile.tsx'
 
@@ -45,7 +45,7 @@ function Start() {
     const [turnstile, setTurnstile] = useState(DEV_TOKEN)
     const [generation, setGeneration] = useState(0)
     const [busy, setBusy] = useState(false)
-    const [notice, setNotice] = useState<string>()
+    const [notice, setNotice] = useState<ReactNode>()
 
     const puzzle = choice === 'custom' ? custom.replace(/\s/g, '') : drawn[choice]
 
@@ -61,8 +61,18 @@ function Start() {
             })
             if (!res.ok) return setNotice(await res.text())
             const reply = (await res.json()) as PlayResponse
-            if (reply.type === 'queued')
-                return setNotice('every cluster is taken right now. try again in a few seconds.')
+            if (reply.type === 'queued') {
+                const { games } = (await (await fetch('/api/live')).json()) as LiveResponse
+                return setNotice(
+                    games.length > 0 ? (
+                        <>
+                            every cluster is taken right now. <a href="#live">watch a running game</a> instead.
+                        </>
+                    ) : (
+                        'every cluster is getting ready. try again in a few seconds.'
+                    ),
+                )
+            }
             sessionStorage.setItem(tokenKey(reply.url), reply.token)
             location.assign(gameHref(reply.url))
         } catch (err) {
@@ -159,10 +169,10 @@ function Live() {
 
     return (
         <>
-            <section>
+            <section id="live">
                 <h2>live right now:</h2>
                 {live?.games.length === 0 && <p className="faint">nobody. start one above.</p>}
-                <ul className="leaders">
+                <ul className="leaders scroll">
                     {live?.games.map((g) => (
                         <li key={g.gameId}>
                             <span>{g.gameId}</span>
@@ -177,7 +187,7 @@ function Live() {
             {!!live?.recent.length && (
                 <section>
                     <h2>recent games:</h2>
-                    <ul className="leaders">
+                    <ul className="leaders scroll">
                         {live.recent.map((g) => (
                             <li key={g.gameId}>
                                 <span>{g.gameId}</span>
