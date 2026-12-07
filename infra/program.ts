@@ -68,7 +68,9 @@ const lobby = new cloudflare.WorkersScript(
             { type: 'durable_object_namespace', name: 'LOBBY', className: 'Lobby' },
             { type: 'secret_text', name: 'TURNSTILE_SECRET', text: turnstile.secret },
         ],
-        migrations: { newTag: 'v1', newSqliteClasses: ['Lobby'] },
+        // v1 created the Lobby class and is already applied: every upload must name it as the old tag. the next
+        // migration is { oldTag: 'v1', newTag: 'v2', ...steps }. a fresh account needs { newTag: 'v1', newSqliteClasses: ['Lobby'] } once
+        migrations: { oldTag: 'v1', newTag: 'v1' },
         observability: { enabled: true },
     },
     cf,
