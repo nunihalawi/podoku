@@ -228,4 +228,4 @@ new command.local.Command(
 )
 
 export const turnstileSitekey = turnstile.sitekey
-export const h1Ip = h1.ipv4Address
+export const h1Ip = pulumi.secret(h1.ipv4Address)
