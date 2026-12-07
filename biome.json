@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/worker-configuration.d.ts", "!**/*.svg"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 4, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "json": { "formatter": { "indentWidth": 2 } },
+  "yaml": { "formatter": { "indentWidth": 2 } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "nursery": { "noFloatingPromises": "error" },
+      "style": { "noDescendingSpecificity": "off" }
+    }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

@@ -1,0 +1,24 @@
+# a Sudoku must be named "game". names are unique, so this caps every cluster at one game.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: one-game
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [podoku.dev]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [sudokus]
+  validations:
+    - expression: object.metadata.name == 'game'
+      message: a cluster holds one game, and it is named "game"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: one-game
+spec:
+  policyName: one-game
+  validationActions: [Deny]

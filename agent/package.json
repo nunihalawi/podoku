@@ -1,0 +1,24 @@
+{
+  "name": "@podoku/agent",
+  "private": true,
+  "type": "module",
+  "main": "src/main.ts",
+  "scripts": {
+    "dev": "node src/main.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@kubernetes/client-node": "^2.0.2",
+    "@podoku/protocol": "workspace:*",
+    "hono": "^4.13.23",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  }
+}

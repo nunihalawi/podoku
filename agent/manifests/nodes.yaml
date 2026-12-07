@@ -1,0 +1,1133 @@
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-00
+  labels:
+    type: sudoku
+    row: "0"
+    col: "0"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-01
+  labels:
+    type: sudoku
+    row: "0"
+    col: "1"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-02
+  labels:
+    type: sudoku
+    row: "0"
+    col: "2"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-03
+  labels:
+    type: sudoku
+    row: "0"
+    col: "3"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-04
+  labels:
+    type: sudoku
+    row: "0"
+    col: "4"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-05
+  labels:
+    type: sudoku
+    row: "0"
+    col: "5"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-06
+  labels:
+    type: sudoku
+    row: "0"
+    col: "6"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-07
+  labels:
+    type: sudoku
+    row: "0"
+    col: "7"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-08
+  labels:
+    type: sudoku
+    row: "0"
+    col: "8"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-10
+  labels:
+    type: sudoku
+    row: "1"
+    col: "0"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-11
+  labels:
+    type: sudoku
+    row: "1"
+    col: "1"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-12
+  labels:
+    type: sudoku
+    row: "1"
+    col: "2"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-13
+  labels:
+    type: sudoku
+    row: "1"
+    col: "3"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-14
+  labels:
+    type: sudoku
+    row: "1"
+    col: "4"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-15
+  labels:
+    type: sudoku
+    row: "1"
+    col: "5"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-16
+  labels:
+    type: sudoku
+    row: "1"
+    col: "6"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-17
+  labels:
+    type: sudoku
+    row: "1"
+    col: "7"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-18
+  labels:
+    type: sudoku
+    row: "1"
+    col: "8"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-20
+  labels:
+    type: sudoku
+    row: "2"
+    col: "0"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-21
+  labels:
+    type: sudoku
+    row: "2"
+    col: "1"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-22
+  labels:
+    type: sudoku
+    row: "2"
+    col: "2"
+    box: "0"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-23
+  labels:
+    type: sudoku
+    row: "2"
+    col: "3"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-24
+  labels:
+    type: sudoku
+    row: "2"
+    col: "4"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-25
+  labels:
+    type: sudoku
+    row: "2"
+    col: "5"
+    box: "1"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-26
+  labels:
+    type: sudoku
+    row: "2"
+    col: "6"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-27
+  labels:
+    type: sudoku
+    row: "2"
+    col: "7"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-28
+  labels:
+    type: sudoku
+    row: "2"
+    col: "8"
+    box: "2"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-30
+  labels:
+    type: sudoku
+    row: "3"
+    col: "0"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-31
+  labels:
+    type: sudoku
+    row: "3"
+    col: "1"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-32
+  labels:
+    type: sudoku
+    row: "3"
+    col: "2"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-33
+  labels:
+    type: sudoku
+    row: "3"
+    col: "3"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-34
+  labels:
+    type: sudoku
+    row: "3"
+    col: "4"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-35
+  labels:
+    type: sudoku
+    row: "3"
+    col: "5"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-36
+  labels:
+    type: sudoku
+    row: "3"
+    col: "6"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-37
+  labels:
+    type: sudoku
+    row: "3"
+    col: "7"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-38
+  labels:
+    type: sudoku
+    row: "3"
+    col: "8"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-40
+  labels:
+    type: sudoku
+    row: "4"
+    col: "0"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-41
+  labels:
+    type: sudoku
+    row: "4"
+    col: "1"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-42
+  labels:
+    type: sudoku
+    row: "4"
+    col: "2"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-43
+  labels:
+    type: sudoku
+    row: "4"
+    col: "3"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-44
+  labels:
+    type: sudoku
+    row: "4"
+    col: "4"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-45
+  labels:
+    type: sudoku
+    row: "4"
+    col: "5"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-46
+  labels:
+    type: sudoku
+    row: "4"
+    col: "6"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-47
+  labels:
+    type: sudoku
+    row: "4"
+    col: "7"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-48
+  labels:
+    type: sudoku
+    row: "4"
+    col: "8"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-50
+  labels:
+    type: sudoku
+    row: "5"
+    col: "0"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-51
+  labels:
+    type: sudoku
+    row: "5"
+    col: "1"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-52
+  labels:
+    type: sudoku
+    row: "5"
+    col: "2"
+    box: "3"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-53
+  labels:
+    type: sudoku
+    row: "5"
+    col: "3"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-54
+  labels:
+    type: sudoku
+    row: "5"
+    col: "4"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-55
+  labels:
+    type: sudoku
+    row: "5"
+    col: "5"
+    box: "4"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-56
+  labels:
+    type: sudoku
+    row: "5"
+    col: "6"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-57
+  labels:
+    type: sudoku
+    row: "5"
+    col: "7"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-58
+  labels:
+    type: sudoku
+    row: "5"
+    col: "8"
+    box: "5"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-60
+  labels:
+    type: sudoku
+    row: "6"
+    col: "0"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-61
+  labels:
+    type: sudoku
+    row: "6"
+    col: "1"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-62
+  labels:
+    type: sudoku
+    row: "6"
+    col: "2"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-63
+  labels:
+    type: sudoku
+    row: "6"
+    col: "3"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-64
+  labels:
+    type: sudoku
+    row: "6"
+    col: "4"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-65
+  labels:
+    type: sudoku
+    row: "6"
+    col: "5"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-66
+  labels:
+    type: sudoku
+    row: "6"
+    col: "6"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-67
+  labels:
+    type: sudoku
+    row: "6"
+    col: "7"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-68
+  labels:
+    type: sudoku
+    row: "6"
+    col: "8"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-70
+  labels:
+    type: sudoku
+    row: "7"
+    col: "0"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-71
+  labels:
+    type: sudoku
+    row: "7"
+    col: "1"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-72
+  labels:
+    type: sudoku
+    row: "7"
+    col: "2"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-73
+  labels:
+    type: sudoku
+    row: "7"
+    col: "3"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-74
+  labels:
+    type: sudoku
+    row: "7"
+    col: "4"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-75
+  labels:
+    type: sudoku
+    row: "7"
+    col: "5"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-76
+  labels:
+    type: sudoku
+    row: "7"
+    col: "6"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-77
+  labels:
+    type: sudoku
+    row: "7"
+    col: "7"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-78
+  labels:
+    type: sudoku
+    row: "7"
+    col: "8"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-80
+  labels:
+    type: sudoku
+    row: "8"
+    col: "0"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-81
+  labels:
+    type: sudoku
+    row: "8"
+    col: "1"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-82
+  labels:
+    type: sudoku
+    row: "8"
+    col: "2"
+    box: "6"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-83
+  labels:
+    type: sudoku
+    row: "8"
+    col: "3"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-84
+  labels:
+    type: sudoku
+    row: "8"
+    col: "4"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-85
+  labels:
+    type: sudoku
+    row: "8"
+    col: "5"
+    box: "7"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-86
+  labels:
+    type: sudoku
+    row: "8"
+    col: "6"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-87
+  labels:
+    type: sudoku
+    row: "8"
+    col: "7"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: cell-88
+  labels:
+    type: sudoku
+    row: "8"
+    col: "8"
+    box: "8"
+status:
+  # pods: 1 is what keeps two digits out of the same cell
+  allocatable: { cpu: "1", memory: 1Gi, pods: "1" }
+  capacity: { cpu: "1", memory: 1Gi, pods: "1" }

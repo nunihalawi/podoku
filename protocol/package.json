@@ -1,0 +1,14 @@
+{
+  "name": "@podoku/protocol",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api": "./api.ts",
+    "./events": "./events.ts",
+    "./host": "./host.ts",
+    "./sudoku": "./sudoku.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

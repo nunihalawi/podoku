@@ -1,0 +1,15 @@
+name: podoku
+# state lives in r2 on podoku's own cloudflare account, whatever `pulumi login` points at. credentials come from
+# infra/.env, so run pulumi as `pnpm pulumi ...` (see package.json)
+backend:
+  url: s3://podoku-pulumi?endpoint=https://0229907af5fb04b543a7e591783f07c7.r2.cloudflarestorage.com&region=auto&s3ForcePathStyle=true
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm
+    # node runs program.ts directly (type stripping); ts-node doesn't support TypeScript 7
+    typescript: false
+config:
+  # every resource must name an explicit provider (see program.ts)
+  pulumi:disable-default-providers:
+    value: ["*"]

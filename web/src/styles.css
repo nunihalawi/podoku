@@ -1,0 +1,996 @@
+/* the look of nuni.lol: white, neutral grays, Allo */
+:root {
+    --ink: #000;
+    --text: #404040;
+    --faint: #737373;
+    --fainter: #a3a3a3;
+    --line: #e5e5e5;
+    --line-strong: #a3a3a3;
+    --wash: #f5f5f5;
+    --accent: #326ce5; /* kubernetes blue, only for what the scheduler did */
+    --accent-soft: #326ce514;
+    --danger: #dc2626;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--text);
+    font:
+        18px / 1.375 "Allo",
+        system-ui,
+        sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+h2 {
+    margin: 40px 0 12px;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration-color: var(--fainter);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 160ms ease;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition:
+        transform 160ms var(--ease-out),
+        background-color 160ms ease,
+        color 160ms ease,
+        border-color 160ms ease;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.faint {
+    color: var(--faint);
+}
+
+.page {
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+.top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.top a {
+    text-decoration: none;
+}
+
+/* home: one narrow column */
+
+.home {
+    max-width: 540px;
+}
+
+.puzzles {
+    display: grid;
+}
+
+.puzzle {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 10px;
+    margin: 0 -10px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.puzzle .name {
+    color: var(--text);
+}
+
+.puzzle .faint {
+    font-size: 16px;
+}
+
+.puzzle[aria-pressed="true"] {
+    background: var(--wash);
+}
+
+.puzzle[aria-pressed="true"] .name {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.mini {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 1px;
+    width: 32px;
+    aspect-ratio: 1;
+}
+
+.mini i {
+    border-radius: 1px;
+    background: var(--line);
+}
+
+.mini i.given {
+    background: var(--faint);
+}
+
+.puzzle[aria-pressed="true"] .mini i.given {
+    background: var(--ink);
+}
+
+.custom {
+    display: block;
+    /* the rows above bleed 10px past the column on each side; match them */
+    width: calc(100% + 20px);
+    height: 76px;
+    margin: 8px -10px 0;
+    padding: 10px 12px;
+    resize: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font:
+        15px / 1.4 "Allo",
+        system-ui,
+        sans-serif;
+    letter-spacing: 0.04em;
+    word-break: break-all;
+}
+
+.custom:focus {
+    outline: none;
+    border-color: var(--line-strong);
+}
+
+.segmented {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--wash);
+}
+
+.segmented button {
+    padding: 4px 16px;
+    border-radius: 999px;
+    color: var(--faint);
+}
+
+.segmented button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow:
+        0 1px 2px #0000000f,
+        0 0 0 1px #0000000a;
+}
+
+.mode-note {
+    margin-top: 10px;
+    font-size: 16px;
+    min-height: 44px;
+}
+
+.go {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.primary {
+    padding: 10px 28px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 500;
+}
+
+.primary:disabled {
+    background: var(--fainter);
+}
+
+.notice {
+    margin-top: 12px;
+    color: var(--danger);
+    font-size: 16px;
+}
+
+/* dotted leaders, like nuni.lol's footer */
+.leaders {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.leaders li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.leaders i {
+    flex: 1;
+    border-top: 1px solid var(--line);
+}
+
+/* game */
+
+.game {
+    max-width: 1040px;
+}
+
+.banner {
+    color: var(--ink);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+    gap: 72px;
+}
+
+/* one track as wide as the column: an auto track would grow to its widest child and push the board past 540px */
+.left {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.stats {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+}
+
+.stat b {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* fixed tracks both ways: auto rows size to their content, so a row would shrink while its pods are evicted */
+.board {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    aspect-ratio: 1;
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* no overflow: hidden on the board, so the selection ring can sit on top of its frame; corners round themselves */
+.cell:nth-child(1) {
+    border-top-left-radius: 8.5px;
+}
+
+.cell:nth-child(9) {
+    border-top-right-radius: 8.5px;
+}
+
+.cell:nth-child(73) {
+    border-bottom-left-radius: 8.5px;
+}
+
+.cell:nth-child(81) {
+    border-bottom-right-radius: 8.5px;
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    color: var(--accent);
+    font-size: min(6vw, 30px);
+    font-weight: 400;
+}
+
+.cell:nth-child(9n) {
+    border-right: none;
+}
+
+.cell:nth-child(n + 73) {
+    border-bottom: none;
+}
+
+.cell.right {
+    border-right: 1.5px solid var(--ink);
+}
+
+.cell.bottom {
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.cell:active:not(:disabled) {
+    transform: none;
+}
+
+.cell.given {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* a pod just bound: the scheduler (or you) did that. only the digit animates; scaling the cell would shrink its grid lines */
+.digit {
+    display: inline-block;
+}
+
+.cell.placed .digit {
+    transition:
+        opacity 200ms var(--ease-out),
+        transform 200ms var(--ease-out);
+    @starting-style {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+.cell.leaving {
+    color: var(--danger);
+    opacity: 0.35;
+    transition: opacity 200ms ease;
+}
+
+.cell.selected {
+    position: relative;
+    z-index: 1;
+    background: #eef3fd;
+}
+
+/* drawn over the grid lines on all four sides, including the thick box lines and the board's frame */
+.cell.selected::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--accent);
+    pointer-events: none;
+}
+
+/* the ring sits 2px outside the cell, so on a corner it needs the cell's 8.5px plus 2 to follow the frame's curve */
+.cell:nth-child(1).selected::after {
+    border-top-left-radius: 10.5px;
+}
+
+.cell:nth-child(9).selected::after {
+    border-top-right-radius: 10.5px;
+}
+
+.cell:nth-child(73).selected::after {
+    border-bottom-left-radius: 10.5px;
+}
+
+.cell:nth-child(81).selected::after {
+    border-bottom-right-radius: 10.5px;
+}
+
+.cell.denied {
+    animation: denied 280ms var(--ease-out);
+}
+
+@keyframes denied {
+    0%,
+    100% {
+        transform: none;
+    }
+    30% {
+        transform: translateX(-3px);
+    }
+    70% {
+        transform: translateX(3px);
+    }
+}
+
+.play {
+    display: grid;
+    gap: 12px;
+}
+
+.pad {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr) 1.4fr;
+    gap: 6px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pad button {
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 20px;
+}
+
+.pad button:disabled {
+    color: var(--fainter);
+    border-color: transparent;
+    background: var(--wash);
+}
+
+.pad .clear {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.hint,
+.denial {
+    margin: 0;
+    font-size: 15px;
+}
+
+.denial {
+    color: var(--danger);
+}
+
+/* replay: the step's cell, the cells the scheduler could still pick, and no-<digit> labels */
+
+.cell {
+    position: relative;
+}
+
+.cell.option {
+    background: var(--accent-soft);
+}
+
+.cell.focus.good {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cell.focus.bad {
+    box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.cell.focus.quiet {
+    box-shadow: inset 0 0 0 2px var(--fainter);
+}
+
+.nos {
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    color: var(--danger);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.timeline {
+    display: grid;
+    gap: 8px;
+}
+
+.strip {
+    position: relative;
+    height: 32px;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.strip canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* what hasn't been played yet, washed out */
+.strip .ahead {
+    position: absolute;
+    inset: 0 0 0 auto;
+    background: #ffffffbf;
+    pointer-events: none;
+}
+
+.strip .head {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--faint);
+    pointer-events: none;
+}
+
+.transport {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 15px;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--faint);
+}
+
+.icon svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+
+.icon.primary-icon {
+    width: 36px;
+    height: 36px;
+    margin: 0 2px;
+    border-radius: 999px;
+    background: var(--wash);
+    color: var(--text);
+}
+
+.live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--faint);
+}
+
+.live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--fainter);
+    transition: background-color 160ms ease;
+}
+
+.live.on {
+    color: var(--ink);
+}
+
+.live.on i {
+    background: var(--danger);
+}
+
+.where {
+    margin-left: auto;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.speeds {
+    display: inline-flex;
+    gap: 2px;
+    min-width: 0;
+    margin: 0 0 0 12px;
+    padding: 2px;
+    border: none;
+    border-radius: 999px;
+    background: var(--wash);
+}
+
+.speeds button {
+    padding: 1px 8px;
+    border-radius: 999px;
+    color: var(--faint);
+    font-size: 13px;
+}
+
+.speeds button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow:
+        0 1px 2px #0000000f,
+        0 0 0 1px #0000000a;
+}
+
+/* as tall as the board column, whatever the log holds: the log scrolls inside it */
+.replay {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.replay h2 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* the control plane over the worker nodes; lines are drawn on top, never catching the pointer */
+.stage {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    gap: 44px;
+}
+
+.parts {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.part {
+    display: grid;
+    justify-items: center;
+    padding: 7px 4px 6px;
+    border-radius: 10px;
+    background: var(--wash);
+    transition: background-color 160ms ease;
+}
+
+button.part {
+    position: relative;
+    width: 100%;
+    cursor: default;
+}
+
+/* opens after a beat so passing over the pill doesn't flash it; closes at once. grows from the corner nearest kwok */
+.callout {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 5;
+    display: grid;
+    gap: 6px;
+    width: 280px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+        0 1px 2px #0000000a,
+        0 8px 24px #0000000f;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px) scale(0.97);
+    transform-origin: top right;
+    pointer-events: none;
+    transition:
+        opacity 150ms var(--ease-out),
+        transform 150ms var(--ease-out),
+        visibility 0ms linear 150ms;
+}
+
+button.part:focus-visible .callout {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+        opacity 150ms var(--ease-out),
+        transform 150ms var(--ease-out);
+}
+
+.callout-title {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.callout-title .faint {
+    display: block;
+    font-weight: 400;
+}
+
+.callout-foot {
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 13px;
+}
+
+.part .name {
+    color: var(--faint);
+    font-size: 14px;
+    line-height: 1.3;
+    transition: color 160ms ease;
+}
+
+.part .caption {
+    color: var(--fainter);
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+}
+
+.part.through .name {
+    color: var(--text);
+}
+
+.part.actor .name {
+    color: var(--text);
+}
+
+.stage.good .part.actor {
+    background: #eef3fd;
+}
+
+.stage.good .part.actor .name {
+    color: var(--accent);
+}
+
+.stage.bad .part.actor {
+    background: #fdf0f0;
+}
+
+.stage.bad .part.actor .name {
+    color: var(--danger);
+}
+
+.stage.quiet .part.actor,
+.stage.done .part.actor {
+    background: #ebebeb;
+}
+
+.wires {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.wire {
+    fill: none;
+    stroke: var(--fainter);
+    stroke-width: 1.25;
+    opacity: 0.8;
+}
+
+.wire.option {
+    stroke-dasharray: 2 4;
+    opacity: 0.5;
+}
+
+.wires .end,
+.packet {
+    fill: var(--fainter);
+}
+
+.stage.good .wire {
+    stroke: var(--accent);
+}
+
+.stage.bad .wire {
+    stroke: var(--danger);
+}
+
+.stage.good .end,
+.stage.good .packet {
+    fill: var(--accent);
+}
+
+.stage.bad .end,
+.stage.bad .packet {
+    fill: var(--danger);
+}
+
+.story {
+    min-height: 5.6em;
+    margin: 0 0 20px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.log {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0 -8px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 22px;
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.log ol {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 24px apart, matching ROW in replay/log.tsx */
+.log li {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 24px;
+}
+
+.log button {
+    display: grid;
+    grid-template-columns: 56px 64px minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    padding: 1px 8px;
+    border-radius: 6px;
+    color: var(--text);
+    text-align: left;
+    white-space: nowrap;
+    /* the current row moves on every step; fading the old one out leaves a trail */
+    transition: transform 160ms var(--ease-out);
+}
+
+.log button > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.log .who,
+.log .time {
+    color: var(--fainter);
+}
+
+.log .good > span:last-child {
+    color: var(--accent);
+}
+
+.log .bad > span:last-child {
+    color: var(--danger);
+}
+
+.log .done > span:last-child {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.log .current {
+    background: var(--wash);
+}
+
+.log .current .who {
+    color: var(--text);
+}
+
+.log .ahead,
+.log .ahead > span:last-child {
+    color: var(--fainter);
+    opacity: 0.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a:hover {
+        text-decoration-color: var(--ink);
+    }
+    .puzzle:hover {
+        background: var(--wash);
+    }
+    .segmented button:hover {
+        color: var(--ink);
+    }
+    .primary:hover:not(:disabled) {
+        background: #262626;
+    }
+    .cell:hover:not(:disabled):not(.selected) {
+        background: var(--wash);
+    }
+    .pad button:hover:not(:disabled),
+    .icon:not(.primary-icon):hover,
+    .live:hover,
+    .log button:hover {
+        background: var(--wash);
+    }
+    .icon.primary-icon:hover {
+        background: #ebebeb;
+    }
+    .speeds button:hover {
+        color: var(--ink);
+    }
+    button.part:hover .callout {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition:
+            opacity 150ms var(--ease-out) 250ms,
+            transform 150ms var(--ease-out) 250ms,
+            visibility 0ms linear 250ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .callout {
+        transform: none;
+    }
+    .cell.placed .digit {
+        @starting-style {
+            transform: none;
+        }
+    }
+    .cell.denied {
+        animation: none;
+    }
+    button:active:not(:disabled) {
+        transform: none;
+    }
+    .packet {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .page {
+        padding: 40px 20px;
+    }
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .replay {
+        height: 90vh;
+    }
+}
+
+.reroll {
+    margin-left: 6px;
+    color: var(--fainter);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.beam {
+    fill: var(--fainter);
+    opacity: 0.08;
+}
+
+.stage.good .beam {
+    fill: var(--accent);
+}
+
+.stage.bad .beam {
+    fill: var(--danger);
+}

@@ -1,0 +1,20 @@
+# every pod binding asks the agent first. WEBHOOK_URL and WEBHOOK_CA_BUNDLE are filled in per cluster (src/cluster.ts).
+# a player's move skips the scheduler, so this is the only thing enforcing the rules in play mode.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: bind.podoku.dev
+webhooks:
+  - name: bind.podoku.dev
+    admissionReviewVersions: [v1]
+    sideEffects: None
+    failurePolicy: Fail
+    timeoutSeconds: 5
+    clientConfig:
+      url: WEBHOOK_URL
+      caBundle: WEBHOOK_CA_BUNDLE
+    rules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods/binding]

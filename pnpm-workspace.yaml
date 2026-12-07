@@ -1,0 +1,6 @@
+packages:
+  - infra
+  - agent
+  - lobby
+  - web
+  - protocol

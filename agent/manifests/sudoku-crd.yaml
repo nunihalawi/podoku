@@ -1,0 +1,70 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: sudokus.podoku.dev
+spec:
+  group: podoku.dev
+  scope: Namespaced
+  names:
+    kind: Sudoku
+    singular: sudoku
+    plural: sudokus
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - name: Mode
+          type: string
+          jsonPath: .spec.mode
+        - name: Solved
+          type: string
+          jsonPath: .status.conditions[?(@.type=="Solved")].status
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [puzzle, mode]
+              # a game is set once at lease time; changing it mid-game would orphan the pods already placed
+              x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: a Sudoku can't be changed once created
+              properties:
+                puzzle:
+                  description: 81 digits, row-major, 0 for an empty cell
+                  type: string
+                  pattern: "^[0-9]{81}$"
+                mode:
+                  type: string
+                  enum: [watch, play]
+            status:
+              type: object
+              properties:
+                conditions:
+                  type: array
+                  x-kubernetes-list-type: map
+                  x-kubernetes-list-map-keys: [type]
+                  items:
+                    type: object
+                    required: [type, status]
+                    properties:
+                      type:
+                        type: string
+                      status:
+                        type: string
+                        enum: ["True", "False", "Unknown"]
+                      reason:
+                        type: string
+                      message:
+                        type: string
+                      lastTransitionTime:
+                        type: string
+                        format: date-time
