@@ -97,7 +97,8 @@ new command.local.Command(
     'web-deploy',
     {
         create: 'pnpm run deploy',
-        dir: `${repo}web`,
+        // relative to infra/, so laptop and github actions runs don't diff on the checkout path
+        dir: '../web',
         environment: {
             VITE_TURNSTILE_SITEKEY: turnstile.sitekey,
             CLOUDFLARE_API_TOKEN: pulumi.secret(env.CLOUDFLARE_API_TOKEN),
@@ -220,7 +221,7 @@ new command.local.Command(
     'h1-deploy',
     {
         create: pulumi.interpolate`infra/host/deploy.sh root@${h1.ipv4Address}`,
-        dir: repo,
+        dir: '..',
         triggers: [sourceHash(['agent', 'protocol', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml']), h1.id],
     },
     local,
